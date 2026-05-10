@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.LIVPARQUET — Ponçage & Rénovation de Parquet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8f5f1;
+    color:#222;
+    overflow-x:hidden;
+}
+
+header{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.65)),
+    url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop') center/cover;
+    position:relative;
+}
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 8%;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:700;
+    color:white;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#d4a373;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#d4a373;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 10%;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.hero h1{
+    font-size:5rem;
+    color:white;
+    margin-bottom:25px;
+    line-height:1.1;
+}
+
+.hero h1 span{
+    color:#d4a373;
+}
+
+.hero p{
+    font-size:1.3rem;
+    color:#e5e5e5;
+    line-height:1.9;
+    margin-bottom:40px;
+}
+
+.hero-buttons a{
+    display:inline-block;
+    padding:16px 30px;
+    margin:10px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-primary{
+    background:#d4a373;
+    color:white;
+    box-shadow:0 10px 25px rgba(212,163,115,0.4);
+}
+
+.btn-secondary{
+    border:2px solid rgba(255,255,255,0.3);
+    color:white;
+}
+
+.hero-buttons a:hover{
+    transform:translateY(-5px);
+}
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#6b4226;
+}
+
+.section-title p{
+    max-width:850px;
+    margin:auto;
+    color:#555;
+    line-height:1.9;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:30px;
+}
+
+.card-content h3{
+    margin-bottom:15px;
+    color:#6b4226;
+    font-size:1.5rem;
+}
+
+.card-content p{
+    color:#555;
+    line-height:1.8;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:28px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+.about-text h2{
+    font-size:3rem;
+    color:#6b4226;
+    margin-bottom:25px;
+}
+
+.about-text p{
+    margin-bottom:20px;
+    line-height:1.9;
+    color:#555;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.stat-box{
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.stat-box h3{
+    font-size:3rem;
+    color:#d4a373;
+    margin-bottom:10px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.testimonial{
+    background:white;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.testimonial p{
+    line-height:1.9;
+    color:#555;
+    margin-bottom:20px;
+}
+
+.testimonial h4{
+    color:#6b4226;
+}
+
+.contact-container{
+    max-width:950px;
+    margin:auto;
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+}
+
+form{
+    display:grid;
+    gap:20px;
+}
+
+input, textarea{
+    padding:18px;
+    border:none;
+    border-radius:14px;
+    background:#f3f3f3;
+    font-size:1rem;
+}
+
+textarea{
+    min-height:180px;
+    resize:none;
+}
+
+button{
+    padding:18px;
+    border:none;
+    border-radius:14px;
+    background:#d4a373;
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:#b88657;
+}
+
+iframe{
+    width:100%;
+    height:500px;
+    border:none;
+    border-radius:28px;
+    margin-top:30px;
+}
+
+footer{
+    background:#2d1e12;
+    color:#d9d9d9;
+    text-align:center;
+    padding:40px;
+    margin-top:80px;
+}
+
+@media(max-width:950px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    iframe{
+        height:260px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">B.<span>LIVPARQUET</span></div>
+
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">Entreprise</a></li>
+<li><a href="#gallery">Réalisations</a></li>
+<li><a href="#avis">Avis</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<div class="hero-content">
+<h1>L’excellence du <span>ponçage parquet</span></h1>
+
+<p>
+B.LIVPARQUET est une entreprise spécialisée dans le ponçage, la rénovation,
+la vitrification et l’entretien de parquet haut de gamme.
+Nous redonnons vie à vos sols grâce à un savoir-faire professionnel,
+des finitions premium et des équipements de dernière génération.
+</p>
+
+<div class="hero-buttons">
+<a href="#contact" class="btn-primary">Demander un devis</a>
+<a href="#services" class="btn-secondary">Découvrir nos services</a>
+</div>
+</div>
+</div>
+</header>
+
+<section id="services">
+<div class="section-title">
+<h2>Nos Services</h2>
+<p>
+Des prestations haut de gamme pour restaurer, protéger et embellir tous types de parquets.
+</p>
+</div>
+
+<div class="services">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h3>Ponçage Professionnel</h3>
+<p>
+Ponçage précis et sans poussière pour redonner un aspect neuf à votre parquet ancien.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h3>Vitrification</h3>
+<p>
+Protection durable avec finitions mates, satinées ou brillantes pour un rendu premium.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h3>Rénovation Complète</h3>
+<p>
+Réparation des lames abîmées, traitement du bois et rénovation complète des sols.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1400&auto=format&fit=crop">
+
+<div class="about-text">
+<h2>À propos de B.LIVPARQUET</h2>
+
+<p>
+Depuis plusieurs années, B.LIVPARQUET accompagne particuliers et professionnels
+pour la rénovation et l’entretien de parquets de qualité.
+</p>
+
+<p>
+Notre objectif est simple : offrir un résultat haut de gamme,
+durable et élégant grâce à des techniques modernes et un travail minutieux.
+</p>
+
+<p>
+Nous utilisons des machines professionnelles limitant fortement la poussière,
+ainsi que des produits résistants et respectueux du bois.
+</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-title">
+<h2>Pourquoi nous choisir ?</h2>
+<p>
+Une qualité de finition irréprochable et un service professionnel.
+</p>
+</div>
+
+<div class="stats">
+<div class="stat-box">
+<h3>500+</h3>
+<p>Parquets rénovés</p>
+</div>
+
+<div class="stat-box">
+<h3>98%</h3>
+<p>Clients satisfaits</p>
+</div>
+
+<div class="stat-box">
+<h3>10+</h3>
+<p>Années d’expérience</p>
+</div>
+
+<div class="stat-box">
+<h3>24h</h3>
+<p>Réponse rapide devis</p>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="section-title">
+<h2>Nos Réalisations</h2>
+<p>
+Quelques exemples de rénovations et ponçages réalisés par B.LIVPARQUET.
+</p>
+</div>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop">
+</div>
+</section>
+
+<section id="avis">
+<div class="section-title">
+<h2>Avis Clients</h2>
+<p>
+La satisfaction de nos clients est notre priorité.
+</p>
+</div>
+
+<div class="testimonials">
+<div class="testimonial">
+<p>
+“Travail exceptionnel, parquet comme neuf. Équipe sérieuse et très professionnelle.”
+</p>
+<h4>— Julien M.</h4>
+</div>
+
+<div class="testimonial">
+<p>
+“Résultat incroyable, finitions parfaites et chantier propre. Je recommande fortement.”
+</p>
+<h4>— Sophie L.</h4>
+</div>
+
+<div class="testimonial">
+<p>
+“Très bon rapport qualité-prix et excellent accompagnement du début à la fin.”
+</p>
+<h4>— Karim B.</h4>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-title">
+<h2>Notre Savoir-Faire</h2>
+<p>
+Découvrez l’univers du ponçage parquet professionnel.
+</p>
+</div>
+
+<iframe src="https://www.youtube.com/embed/4M4L9N5H5Zo" allowfullscreen></iframe>
+</section>
+
+<section id="contact">
+<div class="section-title">
+<h2>Demandez votre devis gratuit</h2>
+<p>
+Contactez B.LIVPARQUET pour votre projet de rénovation ou ponçage parquet.
+</p>
+</div>
+
+<div class="contact-container">
+<form>
+<input type="text" placeholder="Nom complet">
+<input type="email" placeholder="Adresse email">
+<input type="tel" placeholder="Téléphone">
+<textarea placeholder="Décrivez votre projet..."></textarea>
+<button type="submit">Envoyer la demande</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>
+© 2026 B.LIVPARQUET — Ponçage • Rénovation • Vitrification de parquet
+</p>
+</footer>
+
+</body>
+</html>
